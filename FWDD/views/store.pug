@@ -1,0 +1,121 @@
+//- views/store.pug (修复后结构)
+doctype html
+html
+  head
+    title Skill Card Store
+    meta(name="viewport", content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no")
+    link(rel="stylesheet", href="/css/store.css")
+
+  body
+    //- ✅ ✅ [新增] 固定顶部栏容器
+    .top-bar
+      //- Home 图标和 Coin Header 被绝对定位在 .top-bar 内部
+      a.home-btn(href=`/user-starting-page/${roomCode}`) 🏠
+      .coin-header coins: #{userCoins}
+      h2.store-title 🛒 Store
+
+    //- ✅ ✅ [新增] 主内容容器 (包含所有卡片)
+    main.main-content
+
+      //- 1. 循环颜色分类
+      each color in ['Red', 'Blue', 'Green', 'Yellow']
+        if groupedCards[color] && groupedCards[color].length > 0
+          section.category-section
+            .category-title #{color}
+            each card in groupedCards[color]
+              .item-container
+                .card-info
+                  .card-name #{card.card_name} skill card
+                  .price-tag #{card.cost_coins} 💰
+                .right-section
+                  .card-code-display #{card.card_code}
+                  button.buy-btn(onclick=`buyCard(${card.skill_card_id}, ${card.cost_coins}, '${card.card_code}')`) Buy
+
+      //- 2. Draw 4
+      if groupedCards.Draw4 && groupedCards.Draw4.length > 0
+        section.category-section
+          .category-title(style="border-color: #9b59b6") Draw 4
+          each card in groupedCards.Draw4
+            .item-container
+              .card-info
+                .card-name #{card.card_name} skill card
+                .price-tag #{card.cost_coins} 💰
+              .right-section
+                .card-code-display #{card.card_code}
+                button.buy-btn(onclick=`buyCard(${card.skill_card_id}, ${card.cost_coins}, '${card.card_code}')`) Buy
+
+        #customModal.modal-overlay(style="display: none;")
+            .modal-box
+                button.close-x(onclick="closeModal()") ✖
+                .modal-content-wrapper
+                    p#modalMessage Are you sure you want to purchase this card?
+                .modal-buttons
+                    //- 确认购买按钮
+                    button#modalConfirm.btn-yes(style="display: none;") YES
+                    //- 取消按钮
+                    button#modalCancel.btn-no(style="display: none;" onclick="closeModal()") NO
+                    //- 余额不足时的 OK 按钮
+                    button#modalOk.btn-ok(style="display: none;" onclick="closeModal()") OK
+
+    script(src="/socket.io/socket.io.js")
+    script.
+        // 1. 初始化 Socket
+        const socket = io(); 
+        const roomCode = "#{roomCode}";
+
+        // 2. 加入房间 (确保能收到该房间的广播)
+        socket.emit('joinRoom', roomCode);
+
+        // 3. 核心：监听强制跳转信号
+        socket.on('forceRedirect', (data) => {
+            window.location.href = data.url;
+        });
+
+        let currentPurchaseData = null;
+
+        function showModal(type, message, onConfirm = null) {
+            const modal = document.getElementById('customModal');
+            const msgElement = document.getElementById('modalMessage');
+            const confirmBtn = document.getElementById('modalConfirm');
+            const cancelBtn = document.getElementById('modalCancel');
+            const okBtn = document.getElementById('modalOk');
+
+            msgElement.innerText = message;
+            modal.style.display = 'flex';
+
+            // 重置按钮显示
+            confirmBtn.style.display = 'none';
+            cancelBtn.style.display = 'none';
+            okBtn.style.display = 'none';
+
+            if (type === 'confirm') {
+            confirmBtn.style.display = 'inline-block';
+            cancelBtn.style.display = 'inline-block';
+            confirmBtn.onclick = onConfirm;
+            } else if (type === 'alert') {
+            okBtn.style.display = 'inline-block';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').style.display = 'none';
+        }
+
+        async function buyCard(id, cost, code) {
+            showModal('confirm', `Are you sure you want to purchase card ${code}?`, async () => {
+            closeModal();
+            
+            const res = await fetch('/api/purchase', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ cardId: id, roomCode: '#{roomCode}' })
+            });
+            
+            const data = await res.json();
+            if (data.success) {
+                window.location.href = `/receipt?pid=${data.purchaseId}&code=${data.cardCode}&name=${data.cardName}&room=#{roomCode}`;
+            } else {
+                showModal('alert', data.msg || "Not enough coins. Failed to purchase skill card.");
+            }
+            });
+        }

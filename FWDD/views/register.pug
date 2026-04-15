@@ -1,0 +1,27 @@
+doctype html
+html
+  head
+    title Register
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    .screen
+      .header
+        .menu ☰
+        .bell 🔔
+          span.badge 3
+      
+      .top-area
+        h2 Register
+
+      .bottom-card
+        p.error Please enter username and password
+
+        form(action="/register" method="POST")
+          label *Username :
+          input(type="text" name="username" required)
+
+          label *Password :
+          input(type="password" name="password" required)
+
+          button.btn(type="submit") DONE

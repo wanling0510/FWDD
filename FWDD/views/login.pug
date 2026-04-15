@@ -1,0 +1,32 @@
+doctype html
+html
+  head
+    title Login
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    .screen
+      .header
+        .menu ☰
+        .bell 🔔
+          span.badge 3
+      
+      .top-area
+        h2 Login
+
+      .bottom-card
+        //- ✅ 如果是从注册页跳过来的，显示成功提示
+        if registered
+          p.success(style="color: #28a745; text-align: center; font-weight: bold; margin-bottom: 45px;") 
+            | Registration successful! Please login.
+        else
+          p.error Please enter username and password
+
+        form(action="/login" method="POST")
+          label *Username :
+          input(type="text" name="username" required)
+
+          label *Password :
+          input(type="password" name="password" required)
+
+          button.btn(type="submit") DONE

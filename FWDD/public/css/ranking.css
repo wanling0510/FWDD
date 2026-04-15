@@ -1,0 +1,95 @@
+body {
+    background-color: #f9cbd3;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0 30px 0;
+    position: relative;
+}
+
+.back-btn {
+    position: absolute;
+    left: 0;
+    text-decoration: none;
+    color: white;
+    font-size: 24px;
+}
+
+.ranking-title {
+    background: #ffb3c1;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.ranking-container {
+    background: white;
+    border-radius: 30px;
+    padding: 20px;
+    min-height: 80vh;
+}
+
+.player-card {
+    display: flex;
+    align-items: center;
+    background: #f8f9ff;
+    margin-bottom: 16px;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.rank-number {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 14px;
+    color: #888;
+}
+
+.player-avatar img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.player-info {
+    flex-grow: 1;
+}
+
+.player-name {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+
+.player-points {
+    color: #888;
+    font-size: 14px;
+}
+
+.medal {
+    font-size: 24px;
+}
+
+.player-avatar img {
+    width: 50px; /* 根据你的设计调整大小 */
+    height: 50px;
+    border-radius: 50%; /* 变成圆形 */
+    background-color: #f0f0f0; /* 给个浅色背景防止透明头像看不清 */
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}

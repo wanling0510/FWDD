@@ -1,0 +1,154 @@
+doctype html
+html
+  head
+    title Answer Question - #{roomCode}
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet", href="/css/answerQuestion.css")
+    //- 引入 SweetAlert2 用于弹出美观的提示框
+    script(src="https://cdn.jsdelivr.net/npm/sweetalert2@11")
+body
+    .answer-container
+      //- 背景粉色装饰圆圈 (可选，模拟图片背景)
+      .bg-circle.circle-1
+      .bg-circle.circle-2
+
+      .quiz-card
+        //- 圆形倒计时容器
+        .timer-circle-wrapper
+          svg.timer-svg(viewBox="0 0 100 100")
+            circle.timer-bg(cx="50" cy="50" r="45")
+            circle.timer-progress#timerProgress(cx="50" cy="50" r="45")
+          span.timer-text#timerText 15
+
+        .question-content
+          p.difficulty-label Question Level: #{question.difficulty}
+          
+          if question.question_code
+            pre.code-block
+              code #{question.question_code}
+
+          h2.question-text #{question.question_text}
+      
+      .options-list
+        //- 修改为更符合参考图的列表布局
+        button.option-item(onclick=`submitAnswer('A', ${question.question_id})`)
+          span.option-label #{question.option_a}
+          .status-circle
+        button.option-item(onclick=`submitAnswer('B', ${question.question_id})`)
+          span.option-label #{question.option_b}
+          .status-circle
+        button.option-item(onclick=`submitAnswer('C', ${question.question_id})`)
+          span.option-label #{question.option_c}
+          .status-circle
+        button.option-item(onclick=`submitAnswer('D', ${question.question_id})`)
+          span.option-label #{question.option_d}
+          .status-circle
+
+    script(src="/socket.io/socket.io.js")
+    script.
+        const socket = io();
+        const roomCode = "#{roomCode}";
+
+        socket.emit('joinRoom', roomCode);
+
+        // 只要收到 forceRedirect 信号，立刻跳转
+        socket.on('forceRedirect', (data) => {
+            window.location.href = data.url;
+        });
+
+        // --- 核心功能 1: 监听 Host 按下 DONE 按钮 ---
+        socket.on('receiveQuestion', (data) => {
+            if (data.isAnswering == 0) {
+                window.location.href = `/user-starting-page/${roomCode}`;
+            }
+        });
+
+        // --- 倒计时核心逻辑开始 ---
+        let timeLeft = 15;
+        const timerProgress = document.getElementById('timerProgress');
+        const timerText = document.getElementById('timerText');
+        const totalDash = 283; 
+
+        const countdown = setInterval(() => {
+            timeLeft--;
+            if (timerText) timerText.innerText = timeLeft;
+            
+            // 更新圆形进度条偏移量
+            if (timerProgress) {
+                const offset = totalDash - (timeLeft / 15) * totalDash;
+                timerProgress.style.strokeDashoffset = offset;
+            }
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                
+                // --- 修改后的时间结束提示逻辑 ---
+                Swal.fire({
+                    title: "Time's Up! ⏰",
+                    text: "Sorry, the time is over for this question.",
+                    icon: 'warning',
+                    confirmButtonColor: '#ff4757',
+                    confirmButtonText: 'Back to Waiting Room',
+                    allowOutsideClick: false, // 强制用户必须点击按钮
+                    allowEscapeKey: false
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = `/user-starting-page/${roomCode}`;
+                    }
+                });
+            }
+        }, 1000);
+
+        async function submitAnswer(choice, qId) {
+            clearInterval(countdown);
+
+            try {
+                const response = await fetch('/api/submit-answer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        questionId: qId,
+                        selectedAnswer: choice,
+                        roomCode: roomCode
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    if (result.isCorrect) {
+                        Swal.fire({
+                            title: 'Correct! 🎉',
+                            text: `Well done! You earned 5 coins and 10 points.`,
+                            icon: 'success',
+                            confirmButtonColor: '#2ed573',
+                            confirmButtonText: 'Great!'
+                        }).then(() => {
+                            window.location.href = `/user-starting-page/${roomCode}`;
+                        });
+                    } else {
+                        Swal.fire({
+                            title: 'Wrong Answer ❌',
+                            icon: 'error',
+                            html: `
+                                <div style="margin-top: 10px;">
+                                    <p style="font-weight: bold;">The correct answer was <span style="color: #ff4757;">${result.correctAnswer}</span>.</p>
+                                    <div style="background-color: #ffeef0; border-left: 5px solid #ff4757; padding: 15px; text-align: left; margin-top: 15px; border-radius: 4px;">
+                                        <p style="color: #333; margin: 0; font-size: 0.95em;">
+                                            <strong>Explanation:</strong><br>${result.explanation || "No explanation provided."}
+                                        </p>
+                                    </div>
+                                    <p style="margin-top: 15px; font-size: 0.85em; color: #666;">Points deducted.</p>
+                                </div>
+                            `,
+                            confirmButtonColor: '#ff4757',
+                            confirmButtonText: 'OK'
+                        }).then(() => {
+                            window.location.href = `/user-starting-page/${roomCode}`;
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error("Error submitting answer:", error);
+            }
+        }

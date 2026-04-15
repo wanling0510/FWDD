@@ -1,0 +1,52 @@
+doctype html
+html
+  head
+    title Start Game - #{roomCode}
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    .starting-page-wrapper
+      // Top Gradient Area
+      .starting-top-section
+        .header-nav
+          a.back-arrow(href=`/`) ←
+          .bell-wrapper
+            span.bell-icon 🔔
+            span.notif-badge 3
+        
+        h1.main-title Start your game now
+
+      // Bottom White Card Area
+      .starting-bottom-card
+        p.focus-text This quiz will be focusing on:
+        h2.topic-title Python Control Flow
+        
+        button.scan-btn SCAN QR TO START QUIZ
+
+      // Footer with Camera
+      .starting-footer
+        .camera-btn(onclick=`location.href='/scan-qr/${roomCode}'`)
+          span 📷
+
+    //- --- 第四步：引入 Socket 监听 ---
+    script(src="/socket.io/socket.io.js")
+    script.
+        const socket = io();
+        const roomCode = "#{roomCode}";
+
+        // 加入房间
+        socket.emit('joinRoom', roomCode);
+
+        // 只要收到 forceRedirect 信号，立刻跳转
+        socket.on('forceRedirect', (data) => {
+            window.location.href = data.url;
+        });
+
+        // 监听 Host 的信号
+        socket.on('receiveQuestion', (data) => {
+            console.log("收到 Host 信号:", data);
+            if (data.isAnswering == 1) {
+                // 实时跳转
+                window.location.href = `/play-quiz/${roomCode}`;
+            }
+        });

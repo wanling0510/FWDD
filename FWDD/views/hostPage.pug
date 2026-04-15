@@ -1,0 +1,98 @@
+doctype html
+html
+  head
+    title Host Dashboard - #{roomCode}
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet", href="/css/style.css")
+    script(src="https://cdn.jsdelivr.net/npm/sweetalert2@11")
+    script(src="https://unpkg.com/html5-qrcode")
+  body
+    .screen
+      .header
+        .menu ☰
+        .bell-container
+            span.bell 🔔
+
+      .host-content
+        .host-display-card
+          p.host-id-label Host:
+          .host-info-row
+            .host-avatar-circle
+              img(src=`https://api.dicebear.com/7.x/adventurer/svg?seed=${hostName}`)
+            span.host-name-text #{hostName}
+
+        .host-action-circles
+            button#btnAnswer.btn-circle.btn-answer(
+                onclick="triggerQuestion(1)"
+                style= isAnswering ? "display:none;" : "display:flex;") ANSWER QUESTION
+
+            button#btnDone.btn-circle.btn-done(
+                onclick="triggerQuestion(0)"
+                style= isAnswering ? "display:flex;" : "display:none;") DONE
+
+            button.btn-circle.btn-end(onclick="endGame()") END GAME
+
+    script(src="/socket.io/socket.io.js")
+    script.
+      const socket = io();
+      const currentRoomCode = "#{roomCode}";
+
+      socket.emit('joinRoom', currentRoomCode);
+
+      async function triggerQuestion(status) {
+        try {
+            const response = await fetch('/api/toggle-question-time', {
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    roomCode: currentRoomCode,
+                    isAnswering: status
+                })
+            });
+            
+            const result = await response.json();
+            if(result.success) {
+
+                document.getElementById('btnAnswer').style.display = (status === 1) ? 'none' : 'flex';
+                document.getElementById('btnDone').style.display = (status === 1) ? 'flex' : 'none';
+            }
+        } catch (err) {
+            console.error("Fetch error:", err);
+        }
+      }
+
+      async function endGame() {
+        Swal.fire({
+          title: 'Are you sure?',
+          text: "This session will be ended and redirect all players to final ranking page.",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#FF8E9C',
+          cancelButtonColor: '#aaa',
+          confirmButtonText: 'OK',
+          cancelButtonText: 'CANCEL',
+          background: '#fff',
+          borderRadius: '20px'
+        }).then(async (result) => {
+          if (result.isConfirmed) {
+            try {
+              const response = await fetch('/api/end-game', {
+                  method: 'POST', 
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ roomCode: currentRoomCode })
+              });
+              
+              const resultData = await response.json();
+              
+              if(resultData.success) {
+                  window.location.href = `/final-ranking/${currentRoomCode}`;
+              } else {
+                  Swal.fire('Error', resultData.msg || "Unknown error", 'error');
+              }
+            } catch (err) {
+              console.error("End game error:", err);
+              Swal.fire('Error', 'Network error, please try again.', 'error');
+            }
+          }
+        });
+      }

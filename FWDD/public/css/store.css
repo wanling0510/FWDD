@@ -1,0 +1,250 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #f9cbd3;
+    color: #333;
+    font-family: sans-serif;
+}
+
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(180deg, #f9cbd3 70%, rgba(249,203,211,0.8) 100%);
+    padding: 15px 15px 25px 15px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.main-content {
+    padding-top: 158px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 20px;
+}
+
+.home-btn {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    background: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 24px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transition: all 0.2s ease;
+}
+
+.home-btn:active {
+    transform: scale(0.9);
+    background: #f0f0f0;
+}
+
+.coin-header {
+    position: absolute;
+    top: 25px;
+    right: 19px;
+    background: #ff7675;
+    color: white;
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.store-title {
+    margin-top: 55px;
+    margin-bottom: 0;
+    text-align: center;
+    color: white;
+    -webkit-text-stroke: 1px #333;
+    font-size: 2rem;
+    white-space: nowrap;
+}
+
+.category-section {
+    background: #e0f0f1;
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 100%;
+}
+
+.category-title {
+    font-weight: bold;
+    color: #2d3436;
+    margin-bottom: 12px;
+    border-left: 5px solid #ff7675;
+    padding-left: 10px;
+    font-size: 1.2rem;
+}
+
+.item-container {
+    background: #7d6d6a;
+    border-radius: 15px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: white;
+    width: 100%;
+}
+
+.card-info { 
+    text-align: left; 
+    flex: 1; 
+}
+
+.card-name { 
+    font-size: 1.1rem; 
+    font-weight: bold; 
+    margin-bottom: 4px;
+}
+
+.price-tag {
+    color: #ffd700; 
+    font-size: 1rem; 
+    font-weight: bold;
+}
+
+.right-section { 
+    text-align: right; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-end; 
+    gap: 5px; 
+}
+
+.card-code-display { 
+    font-size: 0.75rem; 
+    opacity: 0.8; 
+}
+
+.buy-btn { 
+    background: #ff2d2d; 
+    color: white; 
+    border: none; 
+    padding: 8px 18px; 
+    border-radius: 20px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    white-space: nowrap; 
+}
+
+.buy-btn:active { 
+    transform: scale(0.95); 
+    background: #cc0000; 
+}
+
+/* 弹窗遮罩层 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+/* 弹窗主白框 */
+.modal-box {
+    background: white;
+    width: 85%;
+    max-width: 320px;
+    padding: 20px;
+    border-radius: 5px; /* 较小的圆角，更像图片 */
+    position: relative;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 右上角红色 X 按钮 */
+.close-x {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* 文字背景区域 */
+.modal-content-wrapper {
+    background: #e1e5f2;
+    padding: 20px 10px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+#modalMessage {
+    color: #333;
+    font-weight: bold;
+    margin: 0;
+    font-size: 16px;
+}
+
+/* 按钮区域 */
+.modal-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+}
+
+/* 确认/YES 按钮 */
+.btn-yes {
+    background: #6ff65d; /* 亮绿色 */
+    color: white;
+    border: 2px solid #64dd17;
+    border-radius: 20px;
+    padding: 8px 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 取消/NO 按钮 */
+.btn-no {
+    background: #ff0000; /* 红色 */
+    color: white;
+    border: 2px solid #d50000;
+    border-radius: 20px;
+    padding: 8px 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* OK 按钮 (余额不足时) */
+.btn-ok {
+    background: #b0bec5; /* 灰色 */
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 40px;
+    font-weight: bold;
+    cursor: pointer;
+}

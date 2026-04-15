@@ -1,0 +1,77 @@
+doctype html
+html
+  head
+    title Receipt
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    style.
+      body { 
+        background: #2c3e50; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        min-height: 100vh; 
+        margin: 0; 
+        font-family: 'Courier New', Courier, monospace; 
+      }
+      .receipt { 
+        background: white; 
+        padding: 30px; 
+        border-radius: 5px; 
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3); 
+        text-align: center; 
+        width: 85%; 
+        max-width: 400px; 
+        position: relative; 
+      }
+      .line { border-top: 2px dashed #ccc; margin: 15px 0; }
+      h2 { letter-spacing: 2px; margin-top: 0; }
+      .order-no { font-size: 14px; color: #333; }
+      .card-code { font-size: 60px; font-weight: bold; color: #e74c3c; margin: 10px 0; }
+      .paid-stamp { 
+        border: 4px solid #27ae60; 
+        color: #27ae60; 
+        display: inline-block; 
+        padding: 5px 15px; 
+        font-weight: bold; 
+        transform: rotate(-10deg); 
+        margin: 15px 0;
+        font-size: 20px;
+      }
+      .footer-text { font-size: 12px; color: #95a5a6; margin-top: 20px; }
+      .btn { 
+        display: inline-block; 
+        margin-top: 25px; 
+        text-decoration: none; 
+        color: #3498db; 
+        font-size: 14px; 
+        font-weight: bold;
+      }
+      .btn:active { transform: scale(0.95); }
+
+  body
+    .receipt
+      h2 SUCCESSFUL
+      p.order-no Order ##{purchaseId}
+      .line
+      p(style="text-transform: uppercase;") PLAYER: #{playerName}
+      p(style="margin-bottom:0; font-size: 14px;") COLLECT YOUR CARD:
+      .card-code #{cardCode}
+      p(style="font-size: 18px;") #{cardName}
+      .line
+      .paid-stamp PAID
+      .footer-text Show this screen to the Host physically.
+      //- ✅ 链接已修正为跳转回 Starting Page
+      a.btn(href=`/user-starting-page/${roomCode}`) ← Back to User Starting Page
+
+    //- 在 views/receipt.pug 的 body 结束前添加
+    script(src="/socket.io/socket.io.js")
+    script.
+        const socket = io();
+        const roomCode = "#{roomCode}";
+
+        socket.emit('joinRoom', roomCode);
+
+        // 监听结束游戏信号
+        socket.on('forceRedirect', (data) => {
+            window.location.href = data.url;
+        });

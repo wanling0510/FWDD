@@ -1,0 +1,891 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* phone container */
+.screen {
+    width: 100%;
+    height: 100vh;
+    margin: auto;
+    background: linear-gradient(to bottom, #f6c1cc, #b78ce0);
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+/* header icons */
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    font-size: 20px;
+}
+
+.menu {
+    color: blue;
+}
+
+.bell {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background: red;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* center text */ 
+.top-text {
+    position: absolute;
+    bottom: 440px;   /* IMPORTANT for alignment */
+    left: 53px;
+    color: #555;
+}
+
+.top-text p {
+    margin: 0;
+    font-size: 22px;
+}
+
+.top-text h1 {
+    margin: 5px 0;
+    font-size: 32px;
+}
+
+/* bottom panel */
+.bottom-card {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: #f2f2f2;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    padding: 40px 0px 70px 0px;
+    text-align: center;
+}
+
+/* buttons */
+.btn {
+    width: 230px;
+    margin: 55px;
+    padding: 25px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(to right, #f6c1cc, #b78ce0);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* login */
+.top-area {
+    text-align: center;
+    padding-top: 130px;
+    color: #555;
+}
+
+.top-area h2 {
+    font-size: 36px;
+}
+
+.error {
+    color: #ff6b6b;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+label {
+    width: 80%;
+    text-align: left;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 80%;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 30px;
+    background-color: #e0e0e0; /* The light grey in your mockup */
+    font-size: 16px;
+    outline: none;
+}
+
+.bottom-card .btn {
+    width: 150px; /* Slightly smaller for the 'DONE' button */
+    padding: 20px;
+    margin-top: 15px;
+}
+
+/* --- SESSION ENTRY PAGE STYLES --- */
+
+.entry-welcome-area {
+    text-align: left;
+    margin-left: 55px;
+    margin-top: 220px; /* Positions "Welcome to PayDraw" in the middle area */
+    color: #4a4a4a;
+}
+
+.entry-welcome-area p {
+    margin: 0;
+    font-size: 20px;
+}
+
+.entry-welcome-area h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.entry-panel-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: white; /* Clean white card as seen in image f3d65c */
+    border-radius: 50px 50px 0 0;
+    padding: 50px 0 120px 0;
+    text-align: center;
+}
+
+.entry-instruction-text {
+    color: #ff6b81;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* Custom label and input for this page */
+.entry-label {
+    display: block;
+    width: 80%;
+    margin: 0 auto 16px auto;
+    text-align: left;
+    font-size: 14px;
+}
+
+.entry-input {
+    width: 80%;
+    background-color: #e6e6e6;
+    border-radius: 25px;
+    padding: 15px;
+    border: none;
+    margin-bottom: 40px;
+}
+
+/* Side-by-side button layout */
+.entry-action-group {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+}
+
+.entry-btn-oval {
+    width: 150px;
+    padding: 25px 10px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(to right, #f6c1cc, #b78ce0);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* joingame pop up */
+/* Modal Overlay */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 80%;
+    text-align: center;
+    position: relative; /* Required for the close button positioning */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #ff6b81; /* Changes to pink/red when hovered */
+}
+
+.modal-input {
+    width: 90%;
+    padding: 12px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.btn-confirm {
+    background: #42ee17;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: #fc2121;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* --- LOBBY PAGE UI --- */
+
+.lobby-room-badge {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: white;
+    font-size: 15px;
+}
+
+.lobby-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+}
+
+/* Center the status message below the Room Code */
+.lobby-status-container {
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.wait-message {
+    color: #444; /* Dark gray for readability */
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    animation: pulse 2s infinite; /* Subtle breathing effect */
+}
+
+/* Subtle highlight for the Host row */
+.host-highlight {
+    border: 2.5px solid #b78ce0; 
+    background: #fffcfc;
+    box-shadow: 0 2px 8px rgba(183, 140, 224, 0.15);
+}
+
+/* Optional: Adding a pulse animation to the "Waiting" text */
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* Host Section */
+.host-avatar-main img {
+    width: 85%;
+    height: 85%;
+}
+
+.host-name {
+    color: white;
+    margin: 5px 0;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.host-tag {
+    background: rgb(246, 214, 214);
+    color: #b78ce0;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Player List Card */
+.lobby-players-card {
+    background: #ffffff;
+    width: 100%;
+    border-radius: 35px; /* Rounded top corners like mockup */
+    padding: 25px;
+    box-sizing: border-box;
+    flex-grow: 1;
+    margin-top: 10px;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+}
+
+.lobby-players-card h3 {
+    text-align: left;
+    margin: 4px 0 20px 7px;
+    color: #444;
+    font-size: 18px;
+}
+
+.players-scroll-area {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.player-row {
+    display: flex;
+    align-items: center;
+    background: #f7f7f7;
+    padding: 10px 15px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.player-mini-avatar {
+    width: 35px;
+    height: 35px;
+    background: white;
+    border-radius: 50%;
+    margin-right: 15px;
+    overflow: hidden;
+}
+
+.player-mini-avatar img {
+    width: 100%;
+}
+
+.player-row-name {
+    flex-grow: 1;
+    font-weight: 600;
+    color: #333;
+}
+
+.player-ready-status {
+    color: #4CAF50;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.lobby-actions {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-lobby-start {
+    width: 140px;
+    height: 140px;
+    background-color: #ffb7b7; /* Soft pink from mockup */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 183, 183, 0.5);
+    transition: transform 0.2s;
+}
+
+.btn-lobby-start:hover {
+    transform: scale(1.1);
+    background-color: #ff9e9e;
+}
+
+.waiting-footer {
+    text-align: center;
+    color: white;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+/* Host Page Specific Styles */
+.host-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.host-display-card {
+    background: #e1efff; /* Light blue from mockup */
+    width: 85%;
+    border-radius: 40px;
+    padding: 23px 26px;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.host-id-label {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 5px 10px 15px 10px;
+    color: #444;
+}
+
+.host-info-row {
+    background: white;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.host-avatar-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ffdada;
+    margin-right: 15px;
+}
+
+.host-avatar-circle img {
+    width: 100%;
+}
+
+.host-name-text {
+    font-weight: bold;
+    font-size: 18px;
+    color: #333;
+}
+
+/* Big Circular Buttons */
+.host-action-circles {
+    margin-top: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 46px;
+    align-items: center;
+}
+
+.btn-circle {
+    width: 195px;
+    height: 195px;
+    border-radius: 50%;
+    border: none;
+    font-weight: bold;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.btn-answer {
+    background-color: #ffe4e4; /* Light pink */
+    color: #444;
+}
+
+.btn-end {
+    background-color: #ffd1d1; /* Deeper pink */
+    color: #444;
+}
+
+.btn-circle:hover {
+    transform: scale(1.05);
+}
+
+.btn-done {
+    background-color: #dce5ef;
+    color: #444;
+    border: 2px solid #abc9ec;
+    box-shadow: 0 8px 20px rgba(21, 87, 36, 0.15);
+}
+
+.btn-done:hover {
+    background-color: #bbdbff;
+    transform: scale(1.05);
+}
+
+.host-action-circles {
+    transition: all 0.3s ease;
+}
+
+/* ----user starting page---- */
+.starting-page-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: linear-gradient(180deg, #FFD1DC 0%, #D8B4E2 100%);
+    overflow: hidden;
+}
+
+/* Header Section */
+.starting-top-section {
+    padding: 30px;
+    flex: 1; /* Takes up remaining space */
+    display: flex;
+    flex-direction: column;
+}
+
+.header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-arrow {
+    font-size: 24px;
+    color: white;
+    text-decoration: none;
+}
+
+.bell-wrapper {
+    position: relative;
+}
+
+.notif-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #E91E63;
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 10px;
+}
+
+.main-title {
+    color: #6D4C41; /* Darker brown/pink for "Start your game now" */
+    text-align: center;
+    font-size: 22px;
+    margin-top: 55%;
+    font-weight: bold;
+}
+
+/* White Card Section */
+.starting-bottom-card {
+    background: white;
+    border-radius: 50px 50px 0 0;
+    padding: 45px 35px;
+    text-align: center;
+}
+
+.focus-text {
+    color: #9E9E9E;
+    font-size: 16px;
+    margin-bottom: 13px;
+}
+
+.topic-title {
+    color: #FF5277;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+.scan-btn {
+    background: linear-gradient(90deg, #FAD0C4 0%, #D299C2 100%);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    width: 100%;
+    padding: 18px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(210, 153, 194, 0.4);
+}
+
+/* Footer Section */
+.starting-footer {
+    background: white;
+    border-top: 1px solid #F5F5F5;
+    padding: 10px 0 125px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.camera-btn {
+    background: #FFDDE1;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+/*-----scan QR page-----*/
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overscroll-behavior: none; 
+    overflow: hidden;
+    background: #333; 
+}
+
+.scan-wrapper {
+    background: #333; 
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    position: relative;
+}
+
+/* 头部容器：容纳状态栏和标题行 */
+.scan-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* 垂直排列两行 */
+    gap: 10px;
+    padding-top: 15px;
+}
+
+/* 第一行：金币和积分 */
+.status-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* 左右对齐 */
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+/* 第二行：返回键 + 标题 */
+.title-row {
+    width: 100%;
+    display: flex;
+    align-items: center; /* 垂直居中 */
+    justify-content: space-between; /* 三点分布 */
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* 返回按钮 */
+.back-arrow {
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    width: 40px; /* 宽度与 placeholder 一致 */
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.back-arrow:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 扫描标题：自动填满中间并居中 */
+.scan-title {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+/* 占位符：平衡布局，使标题真正居中 */
+.placeholder {
+    width: 40px; 
+}
+
+/* 徽章通用样式 */
+.coin-badge, .point-badge {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    min-width: 90px;
+}
+
+.coin-badge { border: 2px solid #FF8E9C; }
+.point-badge { border: 2px solid #6c5ce7; }
+
+#coin-count { color: #FF8E9C; font-size: 16px; }
+#point-count { color: #6c5ce7; font-size: 16px; }
+
+/* 动画 */
+.update-animate { animation: pulse-grow 0.4s ease-out; }
+@keyframes pulse-grow {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Scanner 主体保持不变 */
+.scanner-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin-top: 20px;
+}
+
+#reader {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.scan-frame {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+}
+
+.corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 6px solid #FF8E9C;
+}
+
+.top-left { top: 0; left: 0; border-right: none; border-bottom: none; border-radius: 10px 0 0 0; }
+.top-right { top: 0; right: 0; border-left: none; border-bottom: none; border-radius: 0 10px 0 0; }
+.bottom-left { bottom: 0; left: 0; border-right: none; border-top: none; border-radius: 0 0 0 10px; }
+.bottom-right { bottom: 0; right: 0; border-left: none; border-top: none; border-radius: 0 0 10px 0; }
+
+.scan-line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #FF8E9C;
+    top: 50%;
+    box-shadow: 0 0 10px #FF8E9C;
+    animation: scanMove 2s infinite ease-in-out;
+}
+
+@keyframes scanMove {
+    0%, 100% { top: 10%; }
+    50% { top: 90%; }
+}
+
+/* Zoom Control 保持不变 */
+.zoom-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    gap: 15px;
+    margin: 30px auto;
+}
+
+.zoom-icon { color: white; font-size: 20px; font-weight: 300; }
+
+.zoom-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 5px;
+    outline: none;
+}
+
+.zoom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #FF8E9C;
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 142, 156, 0.5);
+}
+
+.zoom-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #FF8E9C;
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Footer Controls 保持不变 */
+.scan-footer {
+    margin-top: auto;
+    width: 100%;
+    padding-bottom: 120px; /* 稍微上移一点 */
+    display: flex;
+    justify-content: space-around;
+}
+
+.circle-btn {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: none;
+    background: #FFBDC7;
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.2;
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+a.circle-btn:visited, a.circle-btn:active { color: black; }

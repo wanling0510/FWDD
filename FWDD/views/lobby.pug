@@ -1,0 +1,103 @@
+doctype html
+html
+  head
+    title Lobby - #{roomCode}
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    .screen
+      .header
+        .menu ☰
+        .lobby-room-badge Room Code: #{roomCode}
+        .bell 🔔
+
+      .lobby-status-container
+        p#lobbyStatus.wait-message Wait for other players to join...
+        
+      .lobby-content
+        .lobby-players-card
+          h3 Players Joined
+          
+          //- STATIC ZONE: host
+          if host
+            .player-row(style="border: 2.5px solid #b78ce0; background: #fffcfc;")
+              .player-mini-avatar
+                img(src=`https://api.dicebear.com/7.x/adventurer/svg?seed=${host.player_name}`)
+              span.player-row-name #{host.player_name} (HOST)
+              span.player-ready-status Ready
+
+          //- DYNAMIC ZONE: players
+          #playerListContainer.players-scroll-area
+            if players && players.length > 0
+              each player in players
+                .player-row
+                  .player-mini-avatar
+                    img(src=`https://api.dicebear.com/7.x/adventurer/svg?seed=${player.player_name}`)
+                  span.player-row-name #{player.player_name}
+                  span.player-ready-status Ready
+            else
+              p.no-players Waiting for others to join...
+
+        //- start btn logic
+        if isHost
+          .lobby-actions
+            form(id="startGameForm" action="/start-game" method="POST")
+              input(type="hidden" name="roomCode" value=roomCode)
+              button.btn-lobby-start(type="submit") START GAME
+        else
+          .waiting-footer 
+            p Waiting for host to start...
+
+    script.
+      const roomCode = "#{roomCode}";
+      const isHost = #{isHost}; 
+      const container = document.getElementById('playerListContainer');
+      const statusText = document.getElementById('lobbyStatus');
+
+      async function refreshPlayers() {
+          try {
+              const response = await fetch(`/api/lobby-players/${roomCode}`);
+              const data = await response.json();
+              
+              // 1. handle game start redirection
+              if (data.sessionStatus === 'Started') {
+                  if (!isHost) {
+                      window.location.href = `/user-starting-page/${roomCode}`;
+                  }
+                  return;
+              }
+
+              // 2. update the palyer list
+              if (data.players) {
+                  if (data.players.length > 0) {
+                      statusText.innerText = "Ready to start!";
+                      statusText.style.color = "#4CAF50"; 
+                  } else {
+                      statusText.innerText = "Wait for other players to join...";
+                      statusText.style.color = "#444";
+                  }
+
+                  if (data.players.length === 0) {
+                      container.innerHTML = '<p class="no-players">Waiting for others to join...</p>';
+                  } else {
+                      let html = '';
+                      data.players.forEach(p => {
+                          html += `
+                              <div class="player-row">
+                                  <div class="player-mini-avatar">
+                                      <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=${p.player_name}">
+                                  </div>
+                                  <span class="player-row-name">${p.player_name}</span>
+                                  <span class="player-ready-status">Ready</span>
+                              </div>`;
+                      });
+                      container.innerHTML = html;
+                  }
+              }
+          } catch (err) {
+              console.error("Refresh failed:", err);
+          }
+      }
+      
+      // Update every 2 seconds
+      setInterval(refreshPlayers, 2000);

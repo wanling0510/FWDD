@@ -1,0 +1,57 @@
+doctype html
+html
+  head
+    title Session Entry
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    .screen
+      .header
+        .menu ☰
+        .bell 🔔
+          span.badge 3
+      
+      .entry-welcome-area
+        p Welcome to
+        h1 PayDraw
+
+      .entry-panel-bottom
+        p.entry-instruction-text Please enter session username:
+
+        //- FORM FOR CREATING
+        form(method="POST" action="/create-session")
+          label.entry-label *Player Name :
+          input.entry-input(type="text" name="playerName" required)
+
+          .entry-action-group
+            //- This button now triggers the popup instead of submitting
+            button.entry-btn-oval(type="button" onclick="showJoinPopup()") JOIN GAME
+            button.entry-btn-oval(type="submit") CREATE GAME
+
+    //- MODAL POPUP FOR JOINING
+    #joinModal.modal-overlay(style="display:none;")
+      .modal-content
+        //- close button
+        span.close-btn(onclick="hideJoinPopup()") &times;
+        h3 Enter Room Code
+        form(method="POST" action="/join-session")
+          //- Pass the player name from the main input to this hidden field
+          input#hiddenPlayerName(type="hidden" name="playerName")
+          input.modal-input(type="text" name="roomCode" placeholder="6-digit code" required maxlength="6")
+          .modal-buttons
+            button.btn-confirm(type="submit") JOIN
+            button.btn-cancel(type="button" onclick="hideJoinPopup()") CANCEL
+
+    script.
+      function showJoinPopup() {
+        const pName = document.querySelector('input[name="playerName"]').value;
+        if(!pName) {
+            alert("Please enter a Player Name first!");
+            return;
+        }
+        document.getElementById('hiddenPlayerName').value = pName;
+        document.getElementById('joinModal').style.display = 'flex';
+      }
+      function hideJoinPopup() {
+        document.getElementById('joinModal').style.display = 'none';
+      }

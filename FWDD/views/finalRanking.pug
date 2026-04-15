@@ -1,0 +1,48 @@
+doctype html
+html
+  head
+    title Final Ranking
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet", href="/css/finalRanking.css")
+  body
+    .final-container
+      .header
+        a.back-arrow(href="/") ←
+        .title Final Ranking
+
+      .rank-status-card
+        .rank-tag ##{myRank}
+        .message-content #{myMessage}
+
+      .podium-section
+        if players[1]
+          .podium-place.second
+            img.avatar(src=`https://api.dicebear.com/7.x/adventurer/svg?seed=${players[1].player_name}`)
+            .name #{players[1].player_name}
+            .score-badge #{players[1].points_balance} pts
+            .box 2
+
+        if players[0]
+          .podium-place.first
+            .crown 👑
+            img.avatar(src=`https://api.dicebear.com/7.x/adventurer/svg?seed=${players[0].player_name}`)
+            .name #{players[0].player_name}
+            .score-badge #{players[0].points_balance} pts
+            .box 1
+
+        if players[2]
+          .podium-place.third
+            img.avatar(src=`https://api.dicebear.com/7.x/adventurer/svg?seed=${players[2].player_name}`)
+            .name #{players[2].player_name}
+            .score-badge #{players[2].points_balance} pts
+            .box 3
+
+      .remaining-list
+        each player, index in players
+          if index >= 3
+            .player-row
+              .rank-num #{index + 1}
+              .player-info
+                img.mini-avatar(src=`https://api.dicebear.com/7.x/adventurer/svg?seed=${player.player_name}`)
+                span.p-name #{player.player_name}
+              .p-points #{player.points_balance} pts

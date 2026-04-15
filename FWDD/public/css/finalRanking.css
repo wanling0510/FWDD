@@ -1,0 +1,158 @@
+/* 全局背景和基础设定 */
+body { 
+    background-color: #fbc2cc; /* 调色至更接近参考图的粉色 */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0; 
+    color: #333;
+}
+
+.final-container { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    min-height: 100vh;
+}
+
+/* --- Header 样式：让标题变大并居中 --- */
+.header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* 居中 */
+    padding: 30px 0 25px 0;
+    position: relative;
+}
+
+.back-arrow {
+    position: absolute;
+    left: 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 24px;
+}
+
+.header .title {
+
+    font-size: 28px; /* 加大字体 */
+    font-weight: 800;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.rank-status-card { 
+    background: #ff8c8c; 
+    border-radius: 25px; 
+    padding: 15px 19px; 
+    width: 85%; 
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 40px; 
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 127, 127, 0.3);
+}
+
+.rank-tag { 
+    font-size: 32px; 
+    font-weight: 900; 
+    margin-right: 20px;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 15px;
+    border-radius: 15px;
+}
+
+.message-content {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.podium-section { 
+    display: flex; 
+    align-items: flex-end; 
+    justify-content: center; 
+    gap: 0; /* 去掉缝隙，让领奖台连在一起 */
+    margin-bottom: -20px; /* 压在下方白名单上面 */
+    z-index: 2;
+}
+
+.podium-place { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    width: 100px;
+}
+
+.avatar { 
+    width: 70px; 
+    height: 70px; 
+    border-radius: 50%; 
+    border: 4px solid white; 
+    background: #eee;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.name { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+.score-badge { 
+    font-size: 12px; 
+    background: #ff4d4d; 
+    color: white; 
+    padding: 2px 8px; 
+    border-radius: 10px; 
+    margin-bottom: 5px; 
+}
+
+.box { 
+    width: 100%; 
+    display: flex; 
+    justify-content: center; 
+    align-items: flex-start; 
+    padding-top: 10px;
+    color: white; 
+    font-size: 40px; 
+    font-weight: 900; 
+    border-radius: 15px 15px 0 0; 
+}
+
+/* 颜色参考原图的深浅红色渐变 */
+.first .box { height: 160px; background: #ff5e5e; z-index: 3; width: 110px; }
+.second .box { height: 120px; background: #ff8585; }
+.third .box { height: 90px; background: #ffabab; }
+
+/* 皇冠样式 */
+.crown { font-size: 24px; margin-bottom: -10px; z-index: 4; }
+
+/* --- 4名以后的列表：白色圆角大底座 --- */
+.remaining-list { 
+    background: white; 
+    border-radius: 40px 40px 0 0; 
+    width: 100%; 
+    padding: 40px 25px 20px 25px; 
+    box-sizing: border-box;
+    flex-grow: 1;
+    box-shadow: 0 -10px 20px rgba(0,0,0,0.05);
+}
+
+.player-row { 
+    display: flex; 
+    align-items: center; 
+    padding: 15px 0; 
+    border-bottom: 1px solid #f5f5f5; 
+}
+
+.rank-num {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    color: #999;
+    margin-right: 15px;
+}
+
+.player-info { display: flex; align-items: center; flex-grow: 1; }
+.p-name { font-weight: 600; color: #333; }
+.p-points { font-weight: 400; color: #666; font-size: 14px; }

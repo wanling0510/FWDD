@@ -1,0 +1,78 @@
+doctype html
+html
+  head
+    title Real Time Ranking Board
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    link(rel="stylesheet", href="/css/ranking.css")
+  body
+    .header
+      a.back-btn(href=`/user-starting-page/${roomCode}`) ←
+      .ranking-title Real Time Ranking Board
+
+    //- 给容器加一个 ID
+    #rankingListContainer.ranking-container
+      each player, index in players
+        .player-card
+          .rank-number #{index + 1}
+          .player-avatar
+            img(src=`https://api.dicebear.com/7.x/adventurer/svg?seed=${player.player_name}`)
+          .player-info
+            .player-name #{player.player_name}
+            .player-points #{player.points_balance} points
+          
+          if index == 0
+            .medal.gold 👑
+          else if index == 1
+            .medal.silver 🥈
+          else if index == 2
+            .medal.bronze 🥉
+
+    script(src="/socket.io/socket.io.js")
+    script.
+        const socket = io();
+        const roomCode = "#{roomCode}";
+
+        socket.emit('joinRoom', roomCode);
+
+        // 2. 核心：监听跳转
+        socket.on('forceRedirect', (data) => {
+            window.location.href = data.url;
+        });
+
+        const container = document.getElementById('rankingListContainer');
+        
+        async function updateRanking() {
+            try {
+            const response = await fetch(`/api/ranking-data/${roomCode}`);
+            const data = await response.json();
+
+            if (data.players) {
+                let html = '';
+                data.players.forEach((player, index) => {
+                let medalHtml = '';
+                if (index === 0) medalHtml = '<div class="medal gold">👑</div>';
+                else if (index === 1) medalHtml = '<div class="medal silver">🥈</div>';
+                else if (index === 2) medalHtml = '<div class="medal bronze">🥉</div>';
+
+                html += `
+                    <div class="player-card">
+                    <div class="rank-number">${index + 1}</div>
+                    <div class="player-avatar">
+                        <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=${player.player_name}">
+                    </div>
+                    <div class="player-info">
+                        <div class="player-name">${player.player_name}</div>
+                        <div class="player-points">${player.points_balance} points</div>
+                    </div>
+                    ${medalHtml}
+                    </div>`;
+                });
+                container.innerHTML = html;
+            }
+            } catch (err) {
+            console.error("Failed to update ranking:", err);
+            }
+        }
+
+        // auto refresh
+        setInterval(updateRanking, 3000);

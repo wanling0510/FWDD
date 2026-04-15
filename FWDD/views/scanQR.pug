@@ -1,0 +1,155 @@
+doctype html
+html
+    head
+        title Scan QR Code
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet", href="/css/style.css")
+        script(src="https://unpkg.com/html5-qrcode")
+    body
+        .scan-wrapper
+            .scan-header
+                //- 第一行：金币和积分 (分居左右)
+                .status-bar
+                    span.coin-badge 
+                        span.icon 🪙
+                        | Coin: 
+                        span#coin-count #{coins_balance || 0}
+                    span.point-badge
+                        span.icon 🏆
+                        | Points: 
+                        span#point-count #{points_balance || 0}
+
+                //- 第二行：返回键 + 标题 (水平对齐)
+                .title-row
+                    a.back-arrow(href=`/user-starting-page/${roomCode}`) ←
+                    h2.scan-title Scan QR code
+                    .placeholder 
+                    //- placeholder 是为了让标题在中间对齐，宽度建议在 CSS 设置为与 back-arrow 一致
+
+            //- 扫描器主体
+            .scanner-container
+                #reader
+                .scan-overlay
+                    .scan-frame
+                        .corner.top-left
+                        .corner.top-right
+                        .corner.bottom-left
+                        .corner.bottom-right
+                        .scan-line
+
+            //- 缩放控制
+            .zoom-control
+                span.zoom-icon -
+                input.zoom-slider(type="range" min="1" max="100" value="50")
+                span.zoom-icon +
+
+            //- 底部按钮
+            .scan-footer
+                button.circle-btn.quit-btn(onclick="location.href='/'") QUIT<br>GAME
+                a.circle-btn.btn-ranking(href=`/ranking/${roomCode}`) CHECK<br>RANKING
+
+    //- --- 第四步：引入 Socket.io 监听 ---
+    script(src="/socket.io/socket.io.js")
+    script.
+        // --- Socket 逻辑 ---
+        const socket = io();
+        const roomCode = "#{roomCode}"; 
+        
+        // ✅ 核心修正：确保 currentUserId 是数字类型，防止对比失败
+        const currentUserId = parseInt("#{userId}"); 
+
+        if (roomCode) {
+            socket.emit('joinRoom', roomCode);
+
+            // 只要收到 forceRedirect 信号，立刻跳转
+            socket.on('forceRedirect', (data) => {
+                window.location.href = data.url;
+            });
+
+            // 监听题目推送跳转
+            socket.on('receiveQuestion', (data) => {
+                if (data.isAnswering == 1) {
+                    if (typeof html5QrCode !== 'undefined') {
+                        html5QrCode.stop().catch(err => console.log(err));
+                    }
+                    window.location.href = `/play-quiz/${roomCode}`;
+                }
+            });
+
+            // ✅ 核心修正：完善实时余额更新逻辑，严格匹配玩家 ID
+            socket.on('balanceUpdate', (data) => {
+                // 只有当服务器发来的 userId 和当前页面的玩家 ID 完全一致时才更新
+                if (data.userId && Number(data.userId) === currentUserId) {
+                    const coinElem = document.getElementById('coin-count');
+                    const pointElem = document.getElementById('point-count');
+                    
+                    if (coinElem && data.newCoins !== undefined) {
+                        coinElem.innerText = data.newCoins;
+                    }
+                    if (pointElem && data.newPoints !== undefined) {
+                        pointElem.innerText = data.newPoints;
+                    }
+
+                    // 简单视觉反馈：闪烁一下（不改动 UI 结构）
+                    [coinElem, pointElem].forEach(el => {
+                        if (el) {
+                            el.style.transition = "0.3s";
+                            el.style.color = "#00FF00";
+                            setTimeout(() => el.style.color = "", 500);
+                        }
+                    });
+                }
+            });
+        }
+
+        // --- 你原本的 QR 扫描逻辑 (保持不变) ---
+        const html5QrCode = new Html5Qrcode("reader");
+        const zoomSlider = document.querySelector('.zoom-slider');
+        
+        let videoTrack = null;
+        const config = { fps: 10 };
+
+        html5QrCode.start(
+            { facingMode: "environment" }, 
+            config,
+            (decodedText) => {
+                if (decodedText === "ACTION_QUIZ_TIME") {
+                    html5QrCode.stop().then(() => {
+                        console.log("Scan successful! Redirecting to quiz...");
+                        window.location.href = `/play-quiz/${roomCode}`;
+                    }).catch(err => console.error("Failed to stop scanner:", err));
+                } 
+                else if (decodedText === "OPEN_STORE") {
+                    html5QrCode.stop().then(() => {
+                        console.log("Opening Store...");
+                        window.location.href = `/store/${roomCode}`;
+                    }).catch(err => console.error(err));
+                }
+                else {
+                    console.warn("Invalid QR code: " + decodedText);
+                }
+            }
+        ).then(() => {
+            const videoElement = document.querySelector('#reader video');
+            if (videoElement && videoElement.srcObject) {
+                videoTrack = videoElement.srcObject.getVideoTracks()[0];
+                const capabilities = videoTrack.getCapabilities();
+                if (capabilities.zoom) {
+                    zoomSlider.min = capabilities.zoom.min;
+                    zoomSlider.max = capabilities.zoom.max;
+                    zoomSlider.step = capabilities.zoom.step;
+                    zoomSlider.value = capabilities.zoom.min;
+                } else {
+                    console.warn("Zoom not supported by this device.");
+                    zoomSlider.style.opacity = "0.5";
+                }
+            }
+        }).catch(err => console.error("Scanner error:", err));
+
+        zoomSlider.addEventListener('input', (e) => {
+            if (videoTrack) {
+                videoTrack.applyConstraints({
+                    advanced: [{ zoom: e.target.value }]
+                });
+            }
+        });
